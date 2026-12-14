@@ -28,10 +28,16 @@ ARG CP_IMG
 
 FROM "${CP_IMG}"
 
+#
+# Add the updated Terraform executable
+#
 ARG TF_VER
-ARG KUBECTL_VER
-
 ENV TERRAFORM_VERSION="${TF_VER}"
-ENV KUBECTL_VERSION="${KUBECTL_VER}"
 COPY --chmod=0755 --chown=root:root --from=terraform /usr/bin/terraform /usr/local/bin/terraform
+
+#
+# Add kubectl, necessary for some things
+#
+ARG KUBECTL_VER
+ENV KUBECTL_VERSION="${KUBECTL_VER}"
 COPY --chmod=0755 --chown=root:root --from=kubectl /usr/bin/kubectl /usr/local/bin/kubectl
