@@ -3,7 +3,6 @@ ARG CP_VER="1.2.0"
 ARG TF_VER="1.17"
 ARG KUBECTL_VER="1.35"
 ARG VER="${CP_VER}.${TF_VER//./}"
-ARG KC_VER="1.35"
 
 ARG CG_REGISTRY="cgr.dev"
 
@@ -29,9 +28,6 @@ ARG CP_IMG
 
 FROM "${CP_IMG}"
 
-#
-# Add the updated terraform executable
-#
 ARG TF_VER
 ARG KUBECTL_VER
 
